@@ -45,7 +45,7 @@ dev = [
   "pytest_regressions"
 ]
 docs = [
-  "jupyter-book>=1.0.4,<2",
+  "jupyter-book>=1.0.4,<3",
   "jupytext",
   "matplotlib",
   "pydata-sphinx-theme",
