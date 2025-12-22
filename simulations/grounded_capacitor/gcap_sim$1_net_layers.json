@@ -1,0 +1,59 @@
+{
+    "Problem": {
+        "Type": "Electrostatic",
+        "Verbose": 3,
+        "Output": "postpro"
+    },
+    "Model": {
+        "Mesh": "gcap_sim$1_net_layers.msh",
+        "L0": 1e-06
+    },
+    "Domains": {
+        "Materials": [
+            {
+                "Attributes": [
+                    2
+                ],
+                "Permittivity": 11.45
+            },
+            {
+                "Attributes": [
+                    3
+                ],
+                "Permittivity": 1.0
+            }
+        ]
+    },
+    "Boundaries": {
+        "Ground": {
+            "Attributes": [
+                6
+            ]
+        },
+        "Terminal": [
+            {
+                "Index": 1,
+                "Attributes": [
+                    4,
+                    5
+                ]
+            }
+        ],
+        "Postprocessing": {
+            "SurfaceFlux": []
+        }
+    },
+    "Solver": {
+        "Order": 1,
+        "Device": "CPU",
+        "Electrostatic": {
+            "Save": 1
+        },
+        "Linear": {
+            "Type": "BoomerAMG",
+            "KSPType": "CG",
+            "Tol": 1e-08,
+            "MaxIts": 100
+        }
+    }
+}

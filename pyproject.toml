@@ -1,0 +1,160 @@
+# https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html
+
+[build-system]
+build-backend = "flit_core.buildapi"
+requires = ["flit_core >=3.2,<4"]
+
+[project]
+authors = [{name = "gdsfactory", email = "contact@gdsfactory.com"}]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent"
+]
+dependencies = [
+  "gdsfactoryplus",
+  "gdsfactory~=9.20.6",
+  "gplugins[gmsh,meshwell,palace]>=2.0.0",
+  "jupyter>=1.1.1",
+  "notebook>=7.5.1",
+  "optuna",
+  "pyglet>=2.1.11",
+  "pyvista>=0.46.4",
+  "ray[tune]",
+  "sax",
+  "scikit-rf",
+  "scqubits",
+  "sympy",
+]
+description = "Quantum RF PDK"
+keywords = ["python"]
+license = {file = "LICENSE"}
+name = "qpdk"
+readme = "README.md"
+requires-python = "~=3.12.0"
+version = "0.0.0"
+
+[project.optional-dependencies]
+dev = [
+  "hypothesis",
+  "jsondiff",
+  "prek",
+  "pytest",
+  "pytest-cov",
+  "pytest-github-actions-annotate-failures",
+  "pytest-xdist",
+  "pytest_regressions"
+]
+docs = [
+  "jupyter-book>=1.0.4,<2",
+  "jupytext",
+  "matplotlib",
+  "pydata-sphinx-theme",
+  "sphinxcontrib-katex"
+]
+models = [
+  "gplugins[meshwell]>=2.0.0",
+  "jaxellip",
+  "optuna",
+  "ray[tune]",
+  "sax",
+  "scikit-rf",
+  "scqubits",
+  "sympy",
+  "polars"
+]
+
+[tool.basedpyright]
+pythonPlatform = "Linux"
+reportMissingImports = true
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportUnusedCallResult = false
+
+[tool.gdsfactoryplus.pdk]
+name = "qpdk"
+
+[tool.gdsfactoryplus.sim.x]
+max = 20  # 20GHz
+min = 1  # 1GHz
+name = "f"
+num = 3000
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pylsp-mypy]
+enabled = true
+live_mode = true
+strict = true
+
+[tool.pytest.ini_options]
+# addopts = --tb=no
+addopts = '--tb=short'
+norecursedirs = ["extra/*.py", 'qpdk/cells/klayout/*.py']
+python_files = ["qpdk/*.py", "notebooks/*.ipynb", "tests/*.py"]
+testpaths = ["tests"]
+
+[tool.ruff]
+fix = true
+
+[tool.ruff.lint]
+ignore = [
+  "E501",  # line too long, handled by black
+  "B008",  # do not perform function calls in argument defaults
+  "C901",  # too complex
+  "B905",  # `zip()` without an explicit `strict=` parameter
+  "C408",  # C408 Unnecessary `dict` call (rewrite as a literal)
+  'B006'
+]
+select = [
+  "B",  # flake8-bugbear
+  "C",  # flake8-comprehensions
+  # "D",  # pydocstyle
+  "E",  # pycodestyle errors
+  "F",  # pyflakes
+  "I",  # isort
+  "T10",  # flake8-debugger
+  "UP",  # pyupgrade
+  "W",  # pycodestyle warnings
+  "PERF",  # performance improvements
+  "RUF"  # ruff
+]
+
+[tool.ruff.lint.per-file-ignores]
+"qpdk/cells/__init__.py" = ["F403"]  # allowing star imports to aggregate cells
+"tests/**" = ["S101"]  # allow assert statements in test files
+
+[tool.setuptools.package-data]
+"*" = ["*.csv", "*.yaml", "*.yml", "*.gds", "*.lyp", "*.oas", "*.lyt", "*.dat", "*.nc", "*.svg", '*.GDS', "*.json", "*.txt", "*.md", "*.OAS"]
+
+[tool.setuptools.packages]
+find = {}
+
+[tool.tbump]
+
+[[tool.tbump.file]]
+src = "README.md"
+
+[[tool.tbump.file]]
+src = "pyproject.toml"
+
+[[tool.tbump.file]]
+src = "qpdk/__init__.py"
+
+[[tool.tbump.file]]
+src = "qpdk/klayout/grain.xml"
+
+[tool.tbump.git]
+message_template = "Bump to {new_version}"
+tag_template = "v{new_version}"
+
+[tool.tbump.version]
+current = "0.3.0"
+regex = '''
+(?P<major>\d+)
+    \.
+(?P<minor>\d+)
+    \.
+(?P<patch>\d+)
+    '''

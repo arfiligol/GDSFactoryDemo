@@ -1,0 +1,63 @@
+{
+  "ElapsedTime": {
+    "Counts": {
+      "Adaptation": 0,
+      "CoarseSolve": 0,
+      "Construction": 1,
+      "DiskIO": 4,
+      "Div.-FreeProjection": 0,
+      "EigenvalueSolve": 0,
+      "Estimation": 1,
+      "Initialization": 2,
+      "LinearSolve": 1,
+      "MeshPreprocessing": 1,
+      "OperatorConstruction": 1,
+      "PROMConstruction": 0,
+      "PROMSolve": 0,
+      "Postprocessing": 4,
+      "Preconditioner": 14,
+      "Rebalancing": 0,
+      "Setup": 1,
+      "Solve": 1,
+      "TimeStepping": 0,
+      "Total": 1,
+      "WavePorts": 0
+    },
+    "Durations": {
+      "Adaptation": 0.0,
+      "CoarseSolve": 0.0,
+      "Construction": 0.068303666,
+      "DiskIO": 0.12321079099999999,
+      "Div.-FreeProjection": 0.0,
+      "EigenvalueSolve": 0.0,
+      "Estimation": 0.001012542,
+      "Initialization": 0.020481333,
+      "LinearSolve": 0.000687416,
+      "MeshPreprocessing": 0.066121126,
+      "OperatorConstruction": 0.021380001,
+      "PROMConstruction": 0.0,
+      "PROMSolve": 0.0,
+      "Postprocessing": 0.0028695,
+      "Preconditioner": 0.0048836669999999995,
+      "Rebalancing": 0.0,
+      "Setup": 0.008344167,
+      "Solve": 0.012542208,
+      "TimeStepping": 0.0,
+      "Total": 0.34488075,
+      "WavePorts": 0.0
+    }
+  },
+  "GitTag": "a428a3a",
+  "LinearSolver": {
+    "TotalIts": 12,
+    "TotalSolves": 1
+  },
+  "Problem": {
+    "DegreesOfFreedom": 2192,
+    "MPISize": 1,
+    "MeshElements": 8777,
+    "MultigridDegreesOfFreedom": [
+      2192
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../build/schemas/transmon_with_resonator3.json
+instances:
+  instance1:
+    component: double_pad_transmon_with_bbox
+    settings: {}
+  instance2:
+    component: resonator
+    settings: {}
+  instance3:
+    component: plate_capacitor_single
+    settings: {}
+connections: {}
+routes:
+  bundle1:
+    links:
+      instance3,o1: instance2,o2
+    routing_strategy: route_bundle
+    settings: {}
+nets: []
+ports: {}
+placements:
+  instance1:
+    x: 0.0
+    y: 0.0
+    dx: -99.344
+    dy: -11.434
+  instance2:
+    x: 0.0
+    y: 0.0
+    dx: -1002.166015625
+    dy: -526.1729736328125
+    rotation: 0.0
+    mirror: false
+  instance3:
+    x: 0.0
+    y: 0.0
+    dx: 72.86599731445312
+    dy: -261.0150146484375
+    rotation: 90.0
+    mirror: false
